@@ -231,6 +231,19 @@ export const resume = {
   download: '/resume.txt',
   experience: [
     {
+      role: 'Technical Cofounder · Design & Build',
+      org: 'Jake Effective Land',
+      place: 'Philadelphia, PA',
+      dates: '2026 — Present',
+      bullets: [
+        'Built an ETL pipeline on Philadelphia open data (Carto SQL, ArcGIS REST) that narrows a 230 MB city export to 1,517 target lots across 12 zip codes and joins 7 city datasets, refreshed daily.',
+        'Rebuilt lot scoring from 1,653 deeds, 3,507 builder land purchases and 718 land sales; backtested the builder-demand signal at AUC 0.70 and found land prices track location and lot size, not unit count.',
+        'Raised skip-trace match rate from 10% to 80% with multi-pass lookups and owner-name matching, reaching 923 of 1,142 private owners.',
+        'Merged LLC records into 694 builder profiles with union-find entity resolution, tripling builders with a phone number (104 to 317).',
+        'Shipped a map-based web app (Leaflet) with a call desk, outreach queue and buyer ranking, tested with Playwright against the full dataset; migrating state to PostgreSQL/PostGIS and scheduled serverless functions.',
+      ],
+    },
+    {
       role: 'Technical Cofounder · Product Lead',
       org: 'Shreve, Crump & Low',
       place: 'Boston, MA',
