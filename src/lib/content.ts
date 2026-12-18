@@ -47,8 +47,7 @@ export type Stat = {
   label: string
 }
 export const stats: Stat[] = [
-  { prefix: '$', value: 4.6, suffix: 'M', decimals: 1, label: 'Dead inventory brought online through a B2B network' },
-  { prefix: '~$', value: 80, suffix: 'K', label: 'Saved per year with automation and agents' },
+  { prefix: '~$', value: 90, suffix: 'K', label: 'Saved per year with automation and agents' },
   { value: 99, suffix: '%', label: 'Of manual store admin handed to a browser agent' },
   { value: 5, display: '5/5', label: 'App Store rating at launch' },
 ]
