@@ -388,7 +388,7 @@ section { padding: 14vh 5vw; position: relative; }
   .jel-rail .lbl { display: none; }
 }
 
-/* ---- WATCH SALON (same featured layout as JEL) ---- */
+/* ---- WATCH SALON (same glass stage as JEL, portrait phone) ---- */
 #salon .svc-head { margin-bottom: 48px; }
 #salon .svc-head h2 em { font-style: italic; color: var(--accent-deep); }
 #salon .svc-head p { max-width: 420px; }
@@ -396,8 +396,70 @@ section { padding: 14vh 5vw; position: relative; }
   font-family: var(--display); font-weight: 300; font-size: clamp(18px, 1.8vw, 22px);
   line-height: 1.3; color: var(--paper); margin-bottom: 12px;
 }
-#salon .jel-screen { aspect-ratio: 16 / 9; }
-#salon .jel-rail { grid-template-columns: repeat(5, 1fr); }
+.salon-stage {
+  display: grid; grid-template-columns: minmax(240px, 330px) 1fr;
+  gap: clamp(28px, 5vw, 80px); align-items: center;
+  padding: clamp(20px, 3vw, 40px);
+}
+.salon-phone {
+  position: relative; aspect-ratio: 888 / 1920; overflow: hidden;
+  border-radius: 42px; background: #000;
+  padding: 0; border: 7px solid #0b0b09;
+  box-shadow:
+    0 0 0 1px rgba(244, 240, 230, .14),
+    0 30px 70px rgba(0, 0, 0, .55),
+    inset 0 0 0 1px rgba(244, 240, 230, .05);
+}
+.salon-phone video { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 35px; }
+.salon-phone::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: 35px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, .08), transparent 30%);
+}
+.salon-side { min-width: 0; }
+.salon-caption { grid-template-columns: auto 1fr; padding: 0 0 32px; min-height: 5.2em; align-items: start; }
+.salon-caption p { font-size: clamp(24px, 3vw, 40px); line-height: 1.1; }
+.salon-rail { list-style: none; display: grid; gap: 18px; }
+.salon-rail li { --p: 0; }
+.salon-rail .lbl {
+  display: flex; gap: 14px; margin-bottom: 9px;
+  font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+  color: rgba(244, 240, 230, .38); transition: color .5s;
+}
+.salon-rail .lbl span { color: rgba(244, 240, 230, .25); transition: color .5s; }
+.salon-rail li.on .lbl { color: var(--paper); }
+.salon-rail li.on .lbl span { color: var(--accent-deep); }
+.salon-rail .bar { display: block; height: 2px; border-radius: 2px; overflow: hidden; background: rgba(244, 240, 230, .1); }
+.salon-rail .bar i {
+  display: block; height: 100%; width: 100%;
+  transform: scaleX(var(--p)); transform-origin: left;
+  background: linear-gradient(90deg, var(--accent-deep), var(--accent-2));
+}
+.salon-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 36px;
+}
+.salon-stats div {
+  padding: 16px 16px 14px; border-radius: 14px;
+  background: rgba(244, 240, 230, .035); border: 1px solid rgba(244, 240, 230, .08);
+}
+.salon-stats b {
+  display: block; font-family: var(--display); font-weight: 300;
+  font-size: clamp(24px, 2.4vw, 32px); color: var(--accent-2); line-height: 1;
+}
+.salon-stats span {
+  display: block; margin-top: 8px; font-size: 10px; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted); line-height: 1.4;
+}
+@media (max-width: 760px) {
+  .salon-stage { grid-template-columns: 1fr; justify-items: center; padding: 18px 16px 22px; }
+  .salon-phone { width: min(260px, 72vw); border-radius: 36px; border-width: 6px; }
+  .salon-phone video, .salon-phone::after { border-radius: 30px; }
+  .salon-side { width: 100%; }
+  .salon-caption { padding: 4px 0 20px; min-height: 0; }
+  .salon-rail { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .salon-rail .lbl { display: none; }
+  .salon-stats { margin-top: 22px; gap: 8px; }
+  .salon-stats div { padding: 12px 10px; }
+}
 
 /* ---- WORK ---- */
 .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 50px; }

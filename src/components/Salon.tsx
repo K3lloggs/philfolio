@@ -5,10 +5,9 @@ import Parallax from './Parallax'
 import { EASE, VIEWPORT } from '../lib/motion'
 import { salon } from '../lib/content'
 
-// Same featured layout and entrance as the JEL section.
 const settle: Variants = {
-  hidden: { scale: 1.04, opacity: 0.4 },
-  show: { scale: 1, opacity: 1, transition: { duration: 1.1, ease: EASE } },
+  hidden: { y: 30, opacity: 0.4 },
+  show: { y: 0, opacity: 1, transition: { duration: 1.1, ease: EASE } },
 }
 
 export default function Salon() {
@@ -30,7 +29,7 @@ export default function Salon() {
     return () => io.disconnect()
   }, [reduced])
 
-  // Chapter rail follows the video frame by frame.
+  // Chapter list follows the video frame by frame.
   useEffect(() => {
     const el = vid.current
     const list = rail.current
@@ -77,8 +76,8 @@ export default function Salon() {
         </Reveal>
       </div>
 
-      <motion.div className="jel-stage" initial="hidden" whileInView="show" viewport={VIEWPORT}>
-        <motion.div className="jel-screen" variants={settle}>
+      <motion.div className="jel-stage salon-stage" initial="hidden" whileInView="show" viewport={VIEWPORT}>
+        <motion.div className="salon-phone" variants={settle}>
           <video
             ref={vid}
             src={salon.video}
@@ -92,32 +91,43 @@ export default function Salon() {
           />
         </motion.div>
 
-        <div className="jel-caption" aria-live="polite">
-          <span className="jel-num">{String(active + 1).padStart(2, '0')}</span>
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.p
-              key={c.title}
-              initial={{ opacity: 0, y: 8, filter: 'blur(4px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              exit={{ opacity: 0, y: -6, filter: 'blur(4px)' }}
-              transition={{ duration: 0.5, ease: EASE }}
-            >
-              {c.title}
-            </motion.p>
-          </AnimatePresence>
-          <span className="jel-count">
-            {String(active + 1).padStart(2, '0')} / {String(chapters.length).padStart(2, '0')}
-          </span>
-        </div>
+        <div className="salon-side">
+          <div className="jel-caption salon-caption" aria-live="polite">
+            <span className="jel-num">{String(active + 1).padStart(2, '0')}</span>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.p
+                key={c.title}
+                initial={{ opacity: 0, y: 8, filter: 'blur(4px)' }}
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                exit={{ opacity: 0, y: -6, filter: 'blur(4px)' }}
+                transition={{ duration: 0.5, ease: EASE }}
+              >
+                {c.title}
+              </motion.p>
+            </AnimatePresence>
+          </div>
 
-        <ol className="jel-rail" ref={rail}>
-          {chapters.map((ch, i) => (
-            <li key={ch.label} className={i === active ? 'on' : undefined}>
-              <span className="bar" aria-hidden><i /></span>
-              <span className="lbl">{ch.label}</span>
-            </li>
-          ))}
-        </ol>
+          <ol className="salon-rail" ref={rail}>
+            {chapters.map((ch, i) => (
+              <li key={ch.label} className={i === active ? 'on' : undefined}>
+                <span className="lbl">
+                  <span>{String(i + 1).padStart(2, '0')}</span>
+                  {ch.label}
+                </span>
+                <span className="bar" aria-hidden><i /></span>
+              </li>
+            ))}
+          </ol>
+
+          <div className="salon-stats">
+            {salon.stats.map((s) => (
+              <div key={s.l}>
+                <b>{s.n}</b>
+                <span>{s.l}</span>
+              </div>
+            ))}
+          </div>
+        </div>
       </motion.div>
 
       <Reveal className="jel-foot">

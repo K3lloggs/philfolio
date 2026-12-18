@@ -137,8 +137,8 @@ export const salon = {
   body: 'The iOS app for Shreve, Crump & Low. Live inventory, trade-ins and messaging, synced to the store in real time.',
   meta: 'Sole engineer · Product lead · 2024 — 25',
   tags: ['React Native', 'Expo', 'Firebase', 'Stripe', 'iOS'],
-  video: '/media/salon/salon-demo.mp4',
-  poster: '/media/salon/salon-poster.webp',
+  video: '/media/clip0.mp4',
+  poster: '/media/work-mobile.webp',
   duration: 28.7,
   // start time (s) of each chapter in the clip; the list follows playback
   chapters: [
@@ -147,6 +147,11 @@ export const salon = {
     { at: 13, label: 'Gallery', title: 'Full-screen photos, swipe through' },
     { at: 21.8, label: 'Trade', title: 'Trade-in requests from the app' },
     { at: 24.6, label: 'Message', title: 'Message the store about any watch' },
+  ],
+  stats: [
+    { n: '80', l: 'Active users in 10 days' },
+    { n: '5/5', l: 'App Store rating' },
+    { n: '0', l: 'Security incidents' },
   ],
 }
 
