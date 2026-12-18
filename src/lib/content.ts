@@ -250,7 +250,8 @@ export const resume = {
       place: 'Boston, MA',
       dates: '2022 — 2023',
       bullets: [
-        'Built a TensorFlow CNN for MRI classification (92.07% accuracy); applied VGG16 transfer learning and 5-fold cross-validation to cut generalization error 9.3% and training time 45%.',
+        'Built a TensorFlow CNN that detects grade 4 glioma (glioblastoma), the most aggressive primary brain tumor, in brain MRI scans, reaching 92.07% validation accuracy.',
+        'Augmented a 3,000-image glioma MRI set in Google Colab, raising detection accuracy from 51% to 92%.',
       ],
     },
   ] as Job[],
