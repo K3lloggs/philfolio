@@ -135,7 +135,7 @@ export const salon = {
   accent: 'Salon',
   tagline: 'A luxury watch counter in your pocket.',
   body: 'The iOS app for Shreve, Crump & Low. Live inventory, trade-ins and messaging, synced to the store in real time.',
-  meta: 'Sole engineer · Product lead · 2024 — 25',
+  meta: 'Technical cofounder · Product lead · 2024 — 25',
   tags: ['React Native', 'Expo', 'Firebase', 'Stripe', 'iOS'],
   video: '/media/clip0.mp4',
   poster: '/media/work-mobile.webp',
@@ -148,6 +148,17 @@ export const salon = {
     { at: 21.8, label: 'Trade', title: 'Trade-in requests from the app' },
     { at: 24.6, label: 'Message', title: 'Message the store about any watch' },
   ],
+  brand: {
+    name: 'Shreve, Crump & Low',
+    seal: '/media/scl-seal.webp',
+    since: 'Boston · Est. 1796',
+    line: "Built for one of America's oldest jewelers.",
+    facts: [
+      { n: '1796', l: 'Founded in Boston' },
+      { n: '230', l: 'Years serving New England' },
+      { n: 'Davis Cup', l: 'Trophy maker' },
+    ],
+  },
   stats: [
     { n: '80', l: 'Active users in 10 days' },
     { n: '5/5', l: 'App Store rating' },
@@ -179,7 +190,6 @@ export const projects: Project[] = [
     src: '/media/work-wholesale.webp',
     blur: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAALABQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDqZriRGIWB3A7g9akUFhnGMjoc1LtHpUbsVbA4FACOuDzRTlO4ZPNFAH//2Q==',
     fit: 'cover',
-    href: contact.linkedin,
   },
   {
     title: 'Browser Automation Agent',
@@ -225,7 +235,7 @@ export const resume = {
   download: '/resume.txt',
   experience: [
     {
-      role: 'Project Lead, Engineer & Product Strategy',
+      role: 'Technical Cofounder · Product Lead',
       org: 'Shreve, Crump & Low',
       place: 'Boston, MA',
       dates: 'Nov 2024 — Jun 2025',

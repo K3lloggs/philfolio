@@ -128,6 +128,23 @@ export default function Salon() {
             ))}
           </div>
         </div>
+
+        <div className="scl-brand">
+          <img className="scl-seal" src={salon.brand.seal} alt={`${salon.brand.name} seal`} loading="lazy" decoding="async" />
+          <div className="scl-copy">
+            <p className="scl-name">{salon.brand.name}</p>
+            <p className="scl-since">{salon.brand.since}</p>
+            <p className="scl-line">{salon.brand.line}</p>
+          </div>
+          <div className="scl-facts">
+            {salon.brand.facts.map((f) => (
+              <div key={f.n}>
+                <b>{f.n}</b>
+                <span>{f.l}</span>
+              </div>
+            ))}
+          </div>
+        </div>
       </motion.div>
 
       <Reveal className="jel-foot">
