@@ -6,6 +6,7 @@ import Hero from './components/Hero'
 import Statement from './components/Statement'
 import About from './components/About'
 import Jel from './components/Jel'
+import Salon from './components/Salon'
 import Work from './components/Work'
 import Resume from './components/Resume'
 import CTA from './components/CTA'
@@ -24,6 +25,7 @@ export default function App() {
           <Statement />
           <About />
           <Jel />
+          <Salon />
           <Work />
           <Resume />
           <CTA />

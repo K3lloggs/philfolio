@@ -1,6 +1,6 @@
 // Single source of truth for all site content. Copy lifted from the prototype.
 // Media lives in /public/media (optimized webp + base64 blur placeholders).
-import { sclGallery, type Shot } from './galleryData'
+import type { Shot } from './galleryData'
 
 export const profile = {
   first: 'CONNOR',
@@ -129,6 +129,27 @@ export const jel = {
   poster: '/media/jel/jel-poster.webp',
 }
 
+export const salon = {
+  kicker: 'Mobile app',
+  lead: 'Watch ',
+  accent: 'Salon',
+  tagline: 'A luxury watch counter in your pocket.',
+  body: 'The iOS app for Shreve, Crump & Low. Live inventory, trade-ins and messaging, synced to the store in real time.',
+  meta: 'Sole engineer · Product lead · 2024 — 25',
+  tags: ['React Native', 'Expo', 'Firebase', 'Stripe', 'iOS'],
+  video: '/media/salon/salon-demo.mp4',
+  poster: '/media/salon/salon-poster.webp',
+  duration: 28.7,
+  // start time (s) of each chapter in the clip; the list follows playback
+  chapters: [
+    { at: 0, label: 'Feed', title: 'New arrivals, live from the store' },
+    { at: 9.8, label: 'Detail', title: 'Specs, price and stock on every piece' },
+    { at: 13, label: 'Gallery', title: 'Full-screen photos, swipe through' },
+    { at: 21.8, label: 'Trade', title: 'Trade-in requests from the app' },
+    { at: 24.6, label: 'Message', title: 'Message the store about any watch' },
+  ],
+}
+
 export type Project = {
   title: string
   sub: string
@@ -147,18 +168,6 @@ export type Project = {
   gallery?: Shot[]
 }
 export const projects: Project[] = [
-  {
-    title: 'Mobile Commerce App',
-    sub: 'Product Lead · Sole Engineer',
-    src: '/media/work-mobile.webp', // poster: shown before play, on pause, and under reduced motion
-    blur: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAUAAkDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDpGuZYr6OBiro3BwmDn86nx71H5KSXq3Z+9GpThuPxqTI9aAOZW6uLe4kEUzDcec8+vrWp9om/v/oKKKtkI//Z',
-    fit: 'contain',
-    video: { mp4: '/media/clip0.mp4' },
-    meta: 'Shreve, Crump & Low · iOS · React Native · 2024–25',
-    summary:
-      'I designed and shipped the Shreve, Crump & Low commerce app end-to-end as the sole engineer and project lead — Stripe checkout, real-time inventory on Firebase, and push notifications. It grew to 80 active users within 10 days of launch and holds a 5/5 App Store rating with zero security incidents. A few screens from the live build:',
-    gallery: sclGallery,
-  },
   {
     title: 'B2B Wholesale Network',
     sub: '$4.6M Inventory · GTM',
@@ -181,6 +190,13 @@ export const projects: Project[] = [
     sub: 'Python · GCP',
     src: '/media/work-etl.webp',
     blur: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAMABQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDmwckdKUdOaYp5pyHtQAhx2opzSc4CqMcdOtFAH//2Q==',
+    fit: 'cover',
+  },
+  {
+    title: 'PAC Sitting',
+    sub: 'Pet Care Platform · Design & Build',
+    src: '/media/work-pac.webp',
+    blur: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAKABQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDrXcRjIUk+g60xZ/n2sj9eGxx/OpCARyKaoGegpANMEIJIiTLHJO3qfWipDRQB/9k=',
     fit: 'cover',
   },
 ]
