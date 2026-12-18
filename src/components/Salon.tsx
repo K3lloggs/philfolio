@@ -21,6 +21,11 @@ export default function Salon() {
   useEffect(() => {
     const el = vid.current
     if (!el || reduced) return
+    // React sets `muted` only as a property, but iPhones check the HTML attribute before they
+    // allow autoplay without a tap. Set both.
+    el.muted = true
+    el.defaultMuted = true
+    el.setAttribute('muted', '')
     const io = new IntersectionObserver(
       ([e]) => (e.isIntersecting ? el.play().catch(() => {}) : el.pause()),
       { threshold: 0.3 },
