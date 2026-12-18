@@ -4,9 +4,8 @@ import SmoothScroll from './components/SmoothScroll'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import Statement from './components/Statement'
-import Marquee from './components/Marquee'
-import Services from './components/Services'
 import About from './components/About'
+import Jel from './components/Jel'
 import Work from './components/Work'
 import Resume from './components/Resume'
 import CTA from './components/CTA'
@@ -23,9 +22,8 @@ export default function App() {
         <main>
           <Hero />
           <Statement />
-          <Marquee />
-          <Services />
           <About />
+          <Jel />
           <Work />
           <Resume />
           <CTA />
