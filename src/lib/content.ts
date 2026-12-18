@@ -228,9 +228,6 @@ export type Credential = { name: string; place: string; dates: string }
 
 export const resume = {
   kicker: 'Résumé',
-  lead: 'The ',
-  accent: 'track record',
-  tail: ' — roles, stack, and the metrics behind them.',
   // a plain-text copy lives in /public for download
   download: '/resume.txt',
   experience: [

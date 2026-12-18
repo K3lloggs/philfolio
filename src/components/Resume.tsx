@@ -1,5 +1,4 @@
 import Reveal from './Reveal'
-import Parallax from './Parallax'
 import { resume } from '../lib/content'
 import { STAGGER } from '../lib/motion'
 
@@ -11,15 +10,6 @@ export default function Resume() {
   return (
     <section id="resume">
       <div className="svc-head">
-        <Parallax amount={26}>
-          <Reveal>
-            <h2>
-              {resume.lead}
-              <em>{resume.accent}</em>
-              {resume.tail}
-            </h2>
-          </Reveal>
-        </Parallax>
         <Reveal delay={0.1}>
           <a className="btn" href={resume.download} download>
             Download résumé &darr;
