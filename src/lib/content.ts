@@ -34,9 +34,9 @@ export const contact = {
 export const statement = {
   kicker: 'The work',
   // <em> wraps the italic clay accent
-  lead: 'Software and AI systems that ',
-  accent: 'cut cost, stop headaches, and make money',
-  tail: ' — functionally.',
+  lead: 'Software and AI that ',
+  accent: 'pays for itself',
+  tail: '.',
 }
 
 export type Stat = {
@@ -48,10 +48,10 @@ export type Stat = {
   label: string
 }
 export const stats: Stat[] = [
-  { prefix: '$', value: 4.6, suffix: 'M', decimals: 1, label: 'Market Volume, B2B exchange — first in the industry' },
-  { prefix: '~$', value: 80, suffix: 'K', label: 'Saved per year via automation & agents' },
-  { value: 32, suffix: 'K', label: 'Product SKUs cleared to 100% accuracy' },
-  { value: 5, display: '5/5', label: 'App Store rating, zero security incidents' },
+  { prefix: '$', value: 4.6, suffix: 'M', decimals: 1, label: 'Dead inventory brought online through a B2B network' },
+  { prefix: '~$', value: 80, suffix: 'K', label: 'Saved per year with automation and agents' },
+  { value: 99, suffix: '%', label: 'Of manual store admin handed to a browser agent' },
+  { value: 5, display: '5/5', label: 'App Store rating at launch' },
 ]
 
 export const marquee = ['Data Engineering', 'Mobile Development', 'Cloud Dev', 'Product Design', 'UI/UX', 'Web Design', 'Agent development']
@@ -101,9 +101,7 @@ export const about = {
   bigLead: 'One person, the ',
   bigAccent: 'whole',
   bigTail: ' pipeline — design, code, ship, automate.',
-  body: [
-    "I move fast and build things that execute. Results are live and measured.",
-  ],
+  body: [] as string[],
 }
 
 export const jel = {
@@ -113,7 +111,20 @@ export const jel = {
   tagline: 'Distressed Philadelphia land, scored for a fast flip.',
   body: 'A live map of every distressed lot in the city. It scores each one, prices the bid, and ranks the builders most likely to buy it next.',
   meta: 'Technical cofounder · Design & build · 2026',
-  steps: ['Map', 'Scoring', 'Buyers', 'Outreach'],
+  duration: 39.2,
+  // start time (s) of each chapter in the demo clip; the rail follows playback
+  chapters: [
+    { at: 0, label: 'Map', title: 'Every distressed lot in one live map' },
+    { at: 4.25, label: 'Filters', title: 'Slice by zip, score tier and zoning' },
+    { at: 11.25, label: 'Insights', title: 'Pipeline totals update as you filter' },
+    { at: 13.81, label: 'Buyers', title: 'Builders ranked by who buys next' },
+    { at: 18.69, label: 'Bid ladder', title: 'Open, target and ceiling from real sales' },
+    { at: 22.69, label: 'Records', title: 'Deeds, transfers and violations in one place' },
+    { at: 26.19, label: 'Buyer fit', title: 'Why each builder fits the lot' },
+    { at: 30.19, label: 'Buy box', title: 'Your numbers drive every score' },
+    { at: 33.49, label: 'Email', title: 'Batch outreach, best score first' },
+    { at: 35.99, label: 'Call desk', title: 'Dial with the script and bid in front of you' },
+  ],
   tags: ['Python', 'Data Pipelines', 'Scoring Model', 'Geospatial', 'Vercel'],
   video: '/media/jel/jel-demo.mp4',
   poster: '/media/jel/jel-poster.webp',
@@ -204,15 +215,6 @@ export const resume = {
         'Built an ETL pipeline creating a true data source and syncing legacy systems, eliminating manual catalog work and saving ~30 hrs/week (~$35K/year); extended it for automated ingestion driving business and product insight and QC — cutting SKU onboarding from a multi-day effort to a ~30-minute cloud function.',
         'Built an autonomous browser agent (Playwright) to execute web-admin CRUD and recurring tasks, eliminating ~99% of manual effort managing product on the store website (~$45K/year saved).',
         'Cleared a 10-year, 32,000-product SKU data-integrity backlog with Python — hitting 100% accuracy and avoiding a $25K vendor contract. Originally kept on paper.',
-      ],
-    },
-    {
-      role: 'Interim General Manager · Assistant General Manager',
-      org: 'Aquitaine Bar à Vin',
-      place: 'South End, Boston, MA',
-      dates: 'Jul 2024 — Oct 2024',
-      bullets: [
-        'Ran a 30-person team at a $120K/month French bistro — clients, inventory, bar, service, and scheduling, front to back.',
       ],
     },
     {
