@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react'
 import { nav } from '../lib/content'
 import { scrollToId } from '../lib/scroll'
 
-const SECTION_IDS = ['about', 'work', 'resume', 'contact']
+const SECTION_IDS = ['about', 'jel', 'salon', 'work', 'resume', 'contact']
+// Jake Effective Land, Watch Salon and Selected Work all count as the Work link.
+const LINK_FOR: Record<string, string> = { salon: 'jel', work: 'jel' }
 
 export default function Nav() {
   const [active, setActive] = useState<string | null>(null)
@@ -12,7 +14,7 @@ export default function Nav() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id)
+          if (e.isIntersecting) setActive(LINK_FOR[e.target.id] ?? e.target.id)
         })
       },
       { threshold: 0.5 },

@@ -17,7 +17,7 @@ export const profile = {
 export type NavItem = { label: string; href: string; chevron?: boolean }
 export const nav: NavItem[] = [
   { label: 'About', href: '#about' },
-  { label: 'Work', href: '#work', chevron: true },
+  { label: 'Work', href: '#jel', chevron: true },   // work opens on the featured build
   { label: 'Résumé', href: '#resume' },
   { label: 'Contact', href: '#contact' },
 ]
