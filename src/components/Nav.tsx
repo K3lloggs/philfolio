@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { nav } from '../lib/content'
 import { scrollToId } from '../lib/scroll'
 
-const SECTION_IDS = ['about', 'jel', 'work', 'resume', 'contact']
+const SECTION_IDS = ['about', 'work', 'resume', 'contact']
 
 export default function Nav() {
   const [active, setActive] = useState<string | null>(null)

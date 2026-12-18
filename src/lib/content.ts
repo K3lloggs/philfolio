@@ -17,7 +17,6 @@ export const profile = {
 export type NavItem = { label: string; href: string; chevron?: boolean }
 export const nav: NavItem[] = [
   { label: 'About', href: '#about' },
-  { label: 'JEL', href: '#jel' },
   { label: 'Work', href: '#work', chevron: true },
   { label: 'Résumé', href: '#resume' },
   { label: 'Contact', href: '#contact' },
