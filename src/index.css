@@ -215,6 +215,7 @@ section { padding: 14vh 5vw; position: relative; }
   display: grid; grid-template-columns: repeat(3, 1fr);
   gap: 30px; margin-top: 0;
   border-top: 1px solid var(--line); padding-top: 40px;
+  text-align: center;
 }
 .stats .n {
   font-family: var(--display); font-size: clamp(32px, 4vw, 52px);
@@ -226,7 +227,10 @@ section { padding: 14vh 5vw; position: relative; }
   font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
   color: var(--muted); margin-top: 10px; line-height: 1.5;
 }
-@media (max-width: 820px) { .stats { grid-template-columns: 1fr 1fr; gap: 24px; } }
+@media (max-width: 820px) {
+  .stats { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .stats > :last-child:nth-child(odd) { grid-column: 1 / -1; }   /* an odd last stat spans the row instead of sitting left */
+}
 
 /* ---- MARQUEE ---- */
 .marquee {
